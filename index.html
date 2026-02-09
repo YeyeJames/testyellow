@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>佳樂診所治療排程預約系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        color: #44403c; /* stone-800 */
+      }
+      /* Custom Scrollbar - Warm Theme */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fffbeb; /* amber-50 */
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #fcd34d; /* amber-300 */
+        border-radius: 10px;
+        border: 2px solid #fffbeb;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #fbbf24; /* amber-400 */
+      }
+
+      /* 本地開啟警告樣式 */
+      #local-file-warning {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        background: #fff7ed;
+        border-bottom: 2px solid #fdba74;
+        color: #9a3412;
+        padding: 1.5rem;
+        text-align: center;
+        z-index: 10000;
+        font-weight: 800;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "date-fns/": "https://esm.sh/date-fns@^4.1.0/",
+    "date-fns": "https://esm.sh/date-fns@^4.1.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-[#fffdf5] text-stone-800 antialiased">
+    <!-- 本地開啟提示區 -->
+    <div id="local-file-warning">
+      ⚠️ 偵測到您直接從檔案系統開啟 HTML。由於瀏覽器的安全性限制，請使用 Web Server (如 Live Server) 開啟，畫面才會顯示。
+    </div>
+
+    <div id="root"></div>
+
+    <!-- 載入主程式模組 -->
+    <script type="module" src="./index.tsx"></script>
+
+    <script>
+      // 檢查是否使用 file:// 協議
+      if (window.location.protocol === 'file:') {
+        document.getElementById('local-file-warning').style.display = 'block';
+      }
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
